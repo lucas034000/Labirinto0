@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedido ❤️</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+    color:white;
+}
+
+h1{
+    font-size:35px;
+}
+
+#heart{
+    font-size:70px;
+    cursor:pointer;
+    touch-action:none;
+}
+
+.area{
+    position:relative;
+    width:300px;
+    height:150px;
+    margin:auto;
+}
+
+button{
+    padding:15px 35px;
+    border:0;
+    border-radius:30px;
+    font-size:20px;
+    cursor:pointer;
+}
+
+#sim{
+    background:#00c853;
+    color:white;
+}
+
+#nao{
+    background:#ff1744;
+    color:white;
+    position:absolute;
+    right:0;
+    top:20px;
+}
+
+#mensagem{
+    display:none;
+    color:white;
+    text-align:center;
+}
+
+#mensagem h1{
+    font-size:45px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="pedido">
+
+<div id="heart">❤️</div>
+
+<h1>Aceita ser minha mulher?</h1>
+
+<div class="area">
+<button id="sim">SIM ❤️</button>
+<button id="nao">NÃO 😭</button>
+</div>
+
+</div>
+
+
+<div id="mensagem">
+<h1>🎉 ACEITOU! 🎉</h1>
+<p>Por livre e espontânea pressão 😂❤️</p>
+</div>
+
+
+<script>
+
+const heart = document.getElementById("heart");
+const nao = document.getElementById("nao");
+const sim = document.getElementById("sim");
+
+let arrastando = false;
+
+
+heart.addEventListener("pointerdown", (e)=>{
+    arrastando=true;
+    heart.setPointerCapture(e.pointerId);
+});
+
+
+heart.addEventListener("pointermove",(e)=>{
+
+    if(!arrastando) return;
+
+    heart.style.position="fixed";
+    heart.style.left=(e.clientX-35)+"px";
+    heart.style.top=(e.clientY-35)+"px";
+
+
+    let naoRect = nao.getBoundingClientRect();
+
+    let distanciaX = Math.abs(e.clientX - (naoRect.left+40));
+    let distanciaY = Math.abs(e.clientY - (naoRect.top+20));
+
+
+    if(distanciaX < 100 && distanciaY < 100){
+
+        nao.style.left=Math.random()*70+"vw";
+        nao.style.top=Math.random()*70+"vh";
+        nao.style.position="fixed";
+
+    }
+
+});
+
+
+heart.addEventListener("pointerup",()=>{
+    arrastando=false;
+});
+
+
+sim.onclick=()=>{
+
+document.getElementById("pedido").style.display="none";
+document.getElementById("mensagem").style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
